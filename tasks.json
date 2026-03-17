@@ -1,0 +1,146 @@
+[
+  {
+    "id": "security-setup",
+    "title": "Security Hardening",
+    "agent": "\ud83d\udd12 SecurityPanda",
+    "status": "complete",
+    "progress": 100,
+    "stages": [
+      {
+        "name": "Security audit",
+        "status": "complete"
+      },
+      {
+        "name": "Credentials permissions fix",
+        "status": "complete"
+      },
+      {
+        "name": "Cloudflare Access policies",
+        "status": "complete"
+      },
+      {
+        "name": "SecurityPanda agent registered",
+        "status": "complete"
+      },
+      {
+        "name": "Nightly cron scheduled",
+        "status": "complete"
+      }
+    ],
+    "started": "2026-03-17T10:43:00Z",
+    "updated": "2026-03-17T11:40:00Z"
+  },
+  {
+    "id": "master-dashboard",
+    "title": "Master Dashboard",
+    "agent": "\ud83d\udd78\ufe0f PandaWeb",
+    "status": "complete",
+    "progress": 100,
+    "stages": [
+      {
+        "name": "Dashboard built",
+        "status": "complete"
+      },
+      {
+        "name": "Cloudflare tunnel + DNS",
+        "status": "complete"
+      },
+      {
+        "name": "Access Control kanban",
+        "status": "complete"
+      },
+      {
+        "name": "Drag-and-drop Cloudflare API",
+        "status": "complete"
+      }
+    ],
+    "started": "2026-03-17T11:04:00Z",
+    "updated": "2026-03-17T12:03:00Z"
+  },
+  {
+    "id": "template-system",
+    "title": "Monitor Template System",
+    "agent": "\ud83d\udd78\ufe0f PandaWeb",
+    "status": "complete",
+    "progress": 100,
+    "stages": [
+      {
+        "name": "Analyze both monitors",
+        "status": "complete"
+      },
+      {
+        "name": "Extract shared template",
+        "status": "complete"
+      },
+      {
+        "name": "Build system (build.py)",
+        "status": "complete"
+      },
+      {
+        "name": "Site configs (movement + plastics)",
+        "status": "complete"
+      },
+      {
+        "name": "Verify built output matches originals",
+        "status": "complete"
+      },
+      {
+        "name": "Push to GitHub",
+        "status": "complete"
+      }
+    ],
+    "started": "2026-03-17T12:40:00Z",
+    "updated": "2026-03-17T12:52:00Z"
+  },
+  {
+    "id": "research-portal",
+    "title": "Research Portal (research.vonwongdaily.com)",
+    "agent": "\ud83d\udc3c PandaClaw",
+    "status": "active",
+    "progress": 90,
+    "stages": [
+      {
+        "name": "Enable webhook hooks API",
+        "status": "complete"
+      },
+      {
+        "name": "Generate auth tokens",
+        "status": "complete"
+      },
+      {
+        "name": "Build chat interface + server",
+        "status": "pending"
+      },
+      {
+        "name": "Agent pipeline visualization",
+        "status": "complete"
+      },
+      {
+        "name": "Prompt injection hardening",
+        "status": "complete"
+      },
+      {
+        "name": "Admin mode (password auth)",
+        "status": "complete"
+      },
+      {
+        "name": "Cloudflare tunnel + DNS",
+        "status": "complete"
+      },
+      {
+        "name": "Connect to OpenClaw hooks",
+        "status": "complete"
+      },
+      {
+        "name": "End-to-end test",
+        "status": "active"
+      },
+      {
+        "name": "Build chat interface",
+        "status": "complete"
+      }
+    ],
+    "started": "2026-03-17T13:00:00Z",
+    "updated": "2026-03-17T17:47:28Z"
+  }
+]

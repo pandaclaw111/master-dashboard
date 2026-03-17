@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PandaClaw 🐼 — Master Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #08090c;
+    --surface: #0f1117;
+    --border: #252a3a;
+    --accent: #00d4aa;
+    --accent-dim: rgba(0, 212, 170, 0.15);
+    --accent-glow: rgba(0, 212, 170, 0.3);
+    --text: #e8eaf0;
+    --text-dim: #8b8fa3;
+    --danger: #ff6b6b;
+    --warning: #ffd93d;
+    --success: #00d4aa;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 48px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    opacity: 0.25;
+    pointer-events: none;
+    animation: hero-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes hero-pulse {
+    0%, 100% { opacity: 0.2; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.35; transform: translateX(-50%) scale(1.08); }
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), #7cfcdb, var(--accent));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 6s ease infinite;
+    position: relative;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero .subtitle {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  .hero .timestamp {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    margin-top: 16px;
+    opacity: 0.7;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title .icon {
+    font-size: 1.2rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Card Grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(0, 212, 170, 0.3);
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.06);
+  }
+
+  /* ── Agent Card ── */
+  .agent-card .emoji {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .agent-card .name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+    box-shadow: 0 0 6px var(--accent-glow);
+    animation: dot-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .agent-card .role {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* ── Project Card ── */
+  .project-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .project-card .accent-bar {
+    width: 4px;
+    flex-shrink: 0;
+    background: var(--accent);
+  }
+
+  .project-card .content {
+    padding: 20px 22px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .project-card .name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .project-card .name a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .project-card .name a:hover {
+    color: var(--accent);
+  }
+
+  .project-card .desc {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .project-card .meta {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    opacity: 0.6;
+  }
+
+  /* ── Research Archive ── */
+  .collapsible-header {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .collapsible-header .chevron {
+    transition: transform 0.25s;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  .collapsible-header.open .chevron {
+    transform: rotate(90deg);
+  }
+
+  .collapsible-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease;
+  }
+
+  .collapsible-body.open {
+    max-height: 800px;
+  }
+
+  .file-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .file-list li {
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .file-list .file-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .file-list .file-name {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .file-list .file-desc {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  /* ── Info Card (Security, Infra, Cron) ── */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card .detail {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .info-card .detail .label {
+    color: var(--text);
+    font-weight: 500;
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .info-card .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .badge-waiting {
+    background: rgba(255, 217, 61, 0.12);
+    color: var(--warning);
+  }
+
+  .badge-active {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .monitors-list {
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .monitors-list li {
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-dim);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── Cron Table ── */
+  .cron-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .cron-row:last-child { border-bottom: none; }
+
+  .cron-row .cron-name {
+    font-weight: 500;
+    color: var(--text);
+    min-width: 160px;
+  }
+
+  .cron-row .cron-schedule {
+    color: var(--text-dim);
+    flex: 1;
+  }
+
+  .cron-row .cron-agent {
+    color: var(--accent);
+    font-size: 0.78rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 48px 20px 36px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  footer p {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  footer .links { margin-top: 12px; }
+
+  footer .links a {
+    margin: 0 12px;
+    font-size: 0.8rem;
+  }
+
+  /* ── Task Tracker ── */
+  .task-tracker { display: flex; flex-direction: column; gap: 12px; }
+  .task-loading { color: var(--text-muted); font-size: 13px; padding: 20px; text-align: center; }
+  .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .task-card:hover { border-color: var(--accent); }
+  .task-card.status-active { border-left: 3px solid var(--accent); }
+  .task-card.status-complete { border-left: 3px solid #22c55e; opacity: 0.7; }
+  .task-card.status-pending { border-left: 3px solid var(--text-muted); opacity: 0.5; }
+  .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .task-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .task-agent { font-size: 11px; color: var(--text-muted); }
+  .task-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .task-progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .task-progress-fill.active { background: linear-gradient(90deg, var(--accent), #00f5c4); }
+  .task-progress-fill.complete { background: #22c55e; }
+  .task-stages { display: flex; flex-wrap: wrap; gap: 6px; }
+  .task-stage {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .task-stage.complete { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .task-stage.active { background: rgba(0,212,170,0.15); color: var(--accent); animation: pulse-stage 2s infinite; }
+  .task-stage.pending { background: var(--surface2); color: var(--text-muted); }
+  @keyframes pulse-stage { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .task-meta { display: flex; gap: 12px; margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+  .task-status-badge {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  .task-status-badge.active { background: rgba(0,212,170,0.15); color: var(--accent); }
+  .task-status-badge.complete { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .task-status-badge.pending { background: var(--surface2); color: var(--text-muted); }
+  .task-filter-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .task-filter-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;
+    transition: all 0.15s;
+  }
+  .task-filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .task-filter-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  /* ── Access Control Kanban ── */
+  .kanban {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .kanban-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-height: 260px;
+    transition: border-color 0.2s;
+  }
+
+  .kanban-col.private {
+    border-left: 3px solid var(--accent);
+  }
+
+  .kanban-col-header {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kanban-col-header .count {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.06);
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: auto;
+  }
+
+  .kanban-drop-zone {
+    min-height: 60px;
+    transition: border-color 0.2s, background 0.2s;
+    border: 2px dashed transparent;
+    border-radius: var(--radius-sm);
+    padding: 4px;
+  }
+
+  .kanban-drop-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(0, 212, 170, 0.04);
+  }
+
+  .kanban-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: grab;
+    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+
+  .kanban-card:active { cursor: grabbing; }
+
+  .kanban-card:hover {
+    border-color: rgba(0, 212, 170, 0.3);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .kanban-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+
+  .kanban-card.pinned {
+    cursor: default;
+    opacity: 0.7;
+    border-left: 3px solid var(--accent);
+  }
+
+  .kanban-card.pinned:hover {
+    box-shadow: none;
+    border-color: var(--border);
+    border-left-color: var(--accent);
+  }
+
+  .kanban-card.loading {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .kanban-card.success-flash {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(0, 212, 170, 0.2);
+  }
+
+  .kanban-card .card-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .kanban-card .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kanban-card .card-domain {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kanban-card .card-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .kanban-card .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .kanban-card .card-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .kanban-card .card-link:hover {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .kanban-card .card-status {
+    font-size: 0.9rem;
+  }
+
+  .kanban-card .pin-badge {
+    font-size: 0.65rem;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .kanban-card .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .kanban-skeleton {
+    background: rgba(255,255,255,0.04);
+    border-radius: var(--radius-sm);
+    height: 56px;
+    margin-bottom: 8px;
+    animation: skeleton-pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Toast notifications */
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .toast {
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    animation: toast-in 0.3s ease;
+    max-width: 380px;
+  }
+
+  .toast.success { background: #0a6e55; border: 1px solid var(--accent); }
+  .toast.error { background: #6e1a1a; border: 1px solid var(--danger); }
+  .toast.info { background: #1a3a6e; border: 1px solid #5b9bff; }
+
+  .toast.fade-out {
+    animation: toast-out 0.3s ease forwards;
+  }
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes toast-out {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(12px); }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 700px) {
+    .kanban { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero .subtitle { font-size: 0.92rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .file-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .file-list .file-desc { margin-left: 0; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ Hero ════════ -->
+<header class="hero">
+  <h1>PandaClaw 🐼</h1>
+  <p class="subtitle">Benjamin Von Wong's AI Agent Ecosystem</p>
+  <p class="timestamp" id="hero-time"></p>
+</header>
+
+<div class="container">
+
+  <!-- ════════ Agent Registry ════════ -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🤖</span> Agent Registry</h2>
+    <div class="card-grid" id="agents-grid"></div>
+  </section>
+
+  <!-- ════════ Projects & Dashboards ════════ -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🚀</span> Projects & Dashboards</h2>
+    <div class="card-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- ════════ Task Tracker ════════ -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">📋</span> Active Tasks & Progress</h2>
+    <div id="task-tracker" class="task-tracker">
+      <div class="task-loading">Loading tasks...</div>
+    </div>
+  </section>
+
+  <!-- ════════ Access Control ════════ -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🛡️</span> Access Control</h2>
+    <div class="kanban" id="access-kanban">
+      <div class="kanban-col private">
+        <div class="kanban-col-header">🔒 Private <span class="count" id="private-count">0</span></div>
+        <div class="kanban-drop-zone" id="private-zone" data-zone="private">
+          <div class="kanban-skeleton"></div>
+          <div class="kanban-skeleton"></div>
+        </div>
+      </div>
+      <div class="kanban-col">
+        <div class="kanban-col-header">🌐 Public <span class="count" id="public-count">0</span></div>
+        <div class="kanban-drop-zone" id="public-zone" data-zone="public">
+          <div class="kanban-skeleton"></div>
+          <div class="kanban-skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ Research Archive ════════ -->
+  <section class="section">
+    <h2 class="section-title collapsible-header" id="research-toggle">
+      <span class="chevron">▶</span>
+      <span class="icon">📚</span> Research Archive
+    </h2>
+    <div class="collapsible-body" id="research-body">
+      <ul class="file-list" id="research-list"></ul>
+    </div>
+  </section>
+
+  <!-- ════════ Security + Automation ════════ -->
+  <section class="section">
+    <div class="two-col">
+
+      <!-- Security Status -->
+      <div class="info-card">
+        <h3>🔒 SecurityPanda</h3>
+        <div class="detail">
+          <span class="label">Schedule</span>
+          <span>Nightly audit at 3:00 AM EDT</span>
+        </div>
+        <div class="detail">
+          <span class="label">Last scan</span>
+          <span class="badge badge-waiting">Awaiting first scan</span>
+        </div>
+        <div class="detail" style="flex-direction:column;gap:8px;">
+          <span class="label">Monitors</span>
+          <ul class="monitors-list">
+            <li>Tunnel exposure</li>
+            <li>Skill integrity</li>
+            <li>Credential leaks</li>
+            <li>System updates</li>
+            <li>Port scanning</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Automation & Cron -->
+      <div class="info-card">
+        <h3>⏱️ Automation & Cron</h3>
+        <div class="cron-row">
+          <span class="cron-name">security-nightwatch</span>
+          <span class="cron-schedule">Every night 3 AM — Full security audit</span>
+          <span class="cron-agent">SecurityPanda</span>
+        </div>
+        <div class="cron-row">
+          <span class="cron-name">heartbeat</span>
+          <span class="cron-schedule">Every 1h — Main agent periodic check</span>
+          <span class="cron-agent">PandaClaw</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ Infrastructure ════════ -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🖥️</span> Infrastructure</h2>
+    <div class="info-card">
+      <div class="detail"><span class="label">Host</span><span>MacBook (macOS, ARM64)</span></div>
+      <div class="detail"><span class="label">Gateway</span><span>localhost:18789 (local mode)</span></div>
+      <div class="detail"><span class="label">Channels</span><span>WhatsApp (linked)</span></div>
+      <div class="detail"><span class="label">Tunnel</span><span>Cloudflare (5 subdomains)</span></div>
+      <div class="detail"><span class="label">Model</span><span>Claude Opus 4.6</span></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════ Footer ════════ -->
+<footer>
+  <p>Built by PandaClaw 🐼 for Benjamin Von Wong</p>
+  <p style="font-size:0.78rem;opacity:0.6;">This dashboard auto-discovers agents and projects as the ecosystem grows</p>
+  <div class="links">
+    <a href="https://openclaw.dev" target="_blank">OpenClaw Docs</a>
+    <a href="https://clawhub.com" target="_blank">ClawHub</a>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// CONFIG — Add new agents & projects here
+// ══════════════════════════════════════════════════════════════
+
+const CONFIG = {
+  // ── Agents ──
+  // To add a new agent, append an object: { emoji, name, role }
+  agents: [
+    { emoji: '🐼',   name: 'PandaClaw',     role: 'Main orchestrator — conversation, coordination, memory' },
+    { emoji: '🐼👨', name: 'PandaDaddy',    role: 'QA reviewer — verifies all completed work before delivery' },
+    { emoji: '🕸️',   name: 'PandaWeb',      role: 'Web development — dashboards, frontend, UI/UX' },
+    { emoji: '🔒',   name: 'SecurityPanda', role: 'Security auditor — nightly vulnerability scans, skill audits' },
+  ],
+
+  // ── Projects ──
+  // To add a new project, append an object: { name, url, desc, port }
+  projects: [
+    { name: 'MOVEMENTMonitor / SIPM', url: 'https://sipm.vonwongdaily.com', desc: 'Social Impact & Policy Monitor — tracks 100+ norm-change cases globally', port: 4242 },
+    { name: 'PlasticMonitor',          url: 'https://plastics.vonwongdaily.com', desc: 'Global plastics treaty & pollution tracking dashboard', port: 4243 },
+    { name: 'WhatsApp Events NYC',     url: 'https://whatsapp.vonwongdaily.com', desc: 'WhatsApp-powered event scanner & community hub', port: 3000 },
+    { name: 'Master Dashboard',        url: 'https://master.vonwongdaily.com', desc: 'This dashboard — ecosystem overview', port: 4244 },
+  ],
+
+  // ── Research Files ──
+  // To add a new file, append an object: { name, desc }
+  research: [
+    { name: 'MASTER-SYNTHESIS-2026.md',  desc: 'Complete synthesis of all research' },
+    { name: 'BRIEFING-ONE-PAGER.md',     desc: 'Executive summary briefing' },
+    { name: 'DASHBOARD.md',              desc: 'Dashboard configuration & notes' },
+    { name: 'FORECAST-DEEP.md',          desc: 'Deep forecasting analysis' },
+    { name: 'MOVEMENT-TIMELINES.md',     desc: 'Movement chronology & milestones' },
+    { name: 'enrichment-*.md',           desc: '20+ enrichment files — movement analyses, policy research, case studies' },
+  ],
+};
+
+// ══════════════════════════════════════════════════════════════
+// Render Functions
+// ══════════════════════════════════════════════════════════════
+
+function renderAgents() {
+  const grid = document.getElementById('agents-grid');
+  grid.innerHTML = CONFIG.agents.map(a => `
+    <div class="card agent-card">
+      <span class="emoji">${a.emoji}</span>
+      <div class="name">${a.name} <span class="status-dot"></span></div>
+      <p class="role">${a.role}</p>
+    </div>
+  `).join('');
+}
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  grid.innerHTML = CONFIG.projects.map(p => `
+    <div class="card project-card">
+      <div class="accent-bar"></div>
+      <div class="content">
+        <div class="name"><a href="${p.url}" target="_blank" rel="noopener">${p.name} ↗</a></div>
+        <p class="desc">${p.desc}</p>
+        <span class="meta">Port ${p.port} · ${new URL(p.url).hostname}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderResearch() {
+  const list = document.getElementById('research-list');
+  list.innerHTML = CONFIG.research.map(f => `
+    <li>
+      <span class="file-icon">📄</span>
+      <span class="file-name">${f.name}</span>
+      <span class="file-desc">${f.desc}</span>
+    </li>
+  `).join('');
+}
+
+// ── Collapsible toggle ──
+document.getElementById('research-toggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('research-body').classList.toggle('open');
+});
+
+// ── Live clock ──
+function updateTime() {
+  const now = new Date();
+  const opts = { weekday:'short', year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', timeZoneName:'short' };
+  document.getElementById('hero-time').textContent = 'Last updated: ' + now.toLocaleString('en-US', opts);
+}
+
+// ── Init ──
+renderAgents();
+renderProjects();
+renderResearch();
+updateTime();
+setInterval(updateTime, 1000);
+
+// ══════════════════════════════════════════════════════════════
+// ACCESS CONTROL KANBAN
+// ══════════════════════════════════════════════════════════════
+
+const SUBDOMAIN_INFO = {
+  "dashboard.vonwongdaily.com": { label: "OpenClaw Control UI", icon: "🎛️", pinned: true },
+  "master.vonwongdaily.com": { label: "Master Dashboard", icon: "🐼", pinned: true },
+  "sipm.vonwongdaily.com": { label: "SIPM / MOVEMENTMonitor", icon: "📊" },
+  "movement.vonwongdaily.com": { label: "Movement Dashboard", icon: "🌍" },
+  "plastics.vonwongdaily.com": { label: "PlasticMonitor", icon: "♻️" },
+  "whatsapp.vonwongdaily.com": { label: "WhatsApp Events NYC", icon: "💬" },
+  "research.vonwongdaily.com": { label: "Research Portal", icon: "🔬", pinned: true },
+};
+
+// Toast system
+const toastContainer = document.createElement('div');
+toastContainer.className = 'toast-container';
+document.body.appendChild(toastContainer);
+
+function showToast(message, type = 'info') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = message;
+  toastContainer.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('fade-out');
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}
+
+// Card creation
+function createCard(domain, zone) {
+  const info = SUBDOMAIN_INFO[domain] || { label: domain, icon: "🌐" };
+  const isPinned = !!info.pinned;
+  const isPrivate = zone === 'private';
+
+  const card = document.createElement('div');
+  card.className = 'kanban-card' + (isPinned ? ' pinned' : '');
+  card.dataset.domain = domain;
+
+  if (!isPinned) {
+    card.draggable = true;
+    card.addEventListener('dragstart', onDragStart);
+    card.addEventListener('dragend', onDragEnd);
+  }
+
+  card.innerHTML = `
+    <span class="card-icon">${info.icon}</span>
+    <div class="card-body">
+      <div class="card-domain">${domain}</div>
+      <div class="card-label">${info.label}</div>
+    </div>
+    <div class="card-actions">
+      ${isPinned ? '<span class="pin-badge" title="Always protected">📌 Always</span>' : ''}
+      <span class="card-status">${isPrivate ? '🔒' : '🌐'}</span>
+      <a class="card-link" href="https://${domain}" target="_blank" title="Open in new tab">↗</a>
+    </div>
+  `;
+  return card;
+}
+
+// Drag and drop
+let draggedDomain = null;
+let dragSourceZone = null;
+
+function onDragStart(e) {
+  const card = e.target.closest('.kanban-card');
+  if (!card) return;
+  draggedDomain = card.dataset.domain;
+  dragSourceZone = card.parentElement.dataset.zone;
+  card.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', draggedDomain);
+}
+
+function onDragEnd(e) {
+  const card = e.target.closest('.kanban-card');
+  if (card) card.classList.remove('dragging');
+  document.querySelectorAll('.kanban-drop-zone').forEach(z => z.classList.remove('drag-over'));
+}
+
+function setupDropZone(zone) {
+  zone.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    zone.classList.add('drag-over');
+  });
+
+  zone.addEventListener('dragleave', e => {
+    if (!zone.contains(e.relatedTarget)) {
+      zone.classList.remove('drag-over');
+    }
+  });
+
+  zone.addEventListener('drop', async e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+
+    // Use dataTransfer as the reliable source (survives dragEnd race)
+    const domain = e.dataTransfer.getData('text/plain');
+    const fromZone = dragSourceZone;
+    if (!domain || !fromZone) return;
+
+    const targetZone = zone.dataset.zone;
+
+    // Find the card by domain
+    const card = document.querySelector(`.kanban-card[data-domain="${domain}"]`);
+    if (!card) return;
+
+    // Same zone — just reorder (cosmetic)
+    if (fromZone === targetZone) {
+      zone.appendChild(card);
+      card.classList.remove('dragging');
+      return;
+    }
+
+    // Move card visually
+    card.classList.remove('dragging');
+    card.classList.add('loading');
+
+    // Add spinner
+    const statusEl = card.querySelector('.card-status');
+    const origStatus = statusEl.innerHTML;
+    statusEl.innerHTML = '<div class="spinner"></div>';
+
+    zone.appendChild(card);
+    updateCounts();
+
+    // API call
+    const endpoint = targetZone === 'private' ? '/api/access/protect' : '/api/access/remove';
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain }),
+      });
+      const data = await resp.json();
+
+      if (data.success) {
+        card.classList.remove('loading');
+        statusEl.textContent = targetZone === 'private' ? '🔒' : '🌐';
+        card.classList.add('success-flash');
+        setTimeout(() => card.classList.remove('success-flash'), 800);
+        if (targetZone === 'private') {
+          showToast(`🔒 ${domain} is now private`, 'success');
+        } else {
+          showToast(`🌐 ${domain} is now public`, 'info');
+        }
+      } else {
+        throw new Error(data.error || 'Unknown error');
+      }
+    } catch (err) {
+      // Snap back
+      card.classList.remove('loading');
+      statusEl.innerHTML = origStatus;
+      const origZone = document.getElementById(fromZone === 'private' ? 'private-zone' : 'public-zone');
+      origZone.appendChild(card);
+      updateCounts();
+      showToast(`Failed to update: ${err.message}`, 'error');
+    }
+
+    // Reset
+    draggedDomain = null;
+    dragSourceZone = null;
+  });
+}
+
+function updateCounts() {
+  const priv = document.querySelectorAll('#private-zone .kanban-card').length;
+  const pub = document.querySelectorAll('#public-zone .kanban-card').length;
+  document.getElementById('private-count').textContent = priv;
+  document.getElementById('public-count').textContent = pub;
+}
+
+// Initialize kanban
+async function initKanban() {
+  const privateZone = document.getElementById('private-zone');
+  const publicZone = document.getElementById('public-zone');
+
+  setupDropZone(privateZone);
+  setupDropZone(publicZone);
+
+  try {
+    const resp = await fetch('/api/access/status');
+    const data = await resp.json();
+
+    if (data.error) {
+      privateZone.innerHTML = '';
+      publicZone.innerHTML = `<div style="color:var(--danger);font-size:0.85rem;padding:12px;">⚠️ ${data.error}</div>`;
+      return;
+    }
+
+    privateZone.innerHTML = '';
+    publicZone.innerHTML = '';
+
+    (data.protected || []).forEach(d => {
+      privateZone.appendChild(createCard(d, 'private'));
+    });
+    (data.unprotected || []).forEach(d => {
+      publicZone.appendChild(createCard(d, 'public'));
+    });
+
+    updateCounts();
+  } catch (err) {
+    privateZone.innerHTML = '';
+    publicZone.innerHTML = `<div style="color:var(--danger);font-size:0.85rem;padding:12px;">⚠️ Failed to load: ${err.message}</div>`;
+  }
+}
+
+initKanban();
+
+// ── Task Tracker ──
+let taskFilter = 'all';
+
+function timeAgo(dateStr) {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return `${Math.floor(hrs/24)}d ago`;
+}
+
+function renderTasks(tasks) {
+  const tracker = document.getElementById('task-tracker');
+  const filtered = taskFilter === 'all' ? tasks : tasks.filter(t => t.status === taskFilter);
+
+  // Sort: active first, then pending, then complete
+  const order = { active: 0, pending: 1, complete: 2 };
+  filtered.sort((a, b) => (order[a.status] ?? 1) - (order[b.status] ?? 1));
+
+  const filterBar = `<div class="task-filter-bar">
+    <button class="task-filter-btn ${taskFilter === 'all' ? 'active' : ''}" onclick="setTaskFilter('all')">All (${tasks.length})</button>
+    <button class="task-filter-btn ${taskFilter === 'active' ? 'active' : ''}" onclick="setTaskFilter('active')">🔄 Active (${tasks.filter(t=>t.status==='active').length})</button>
+    <button class="task-filter-btn ${taskFilter === 'complete' ? 'active' : ''}" onclick="setTaskFilter('complete')">✅ Complete (${tasks.filter(t=>t.status==='complete').length})</button>
+  </div>`;
+
+  const cards = filtered.map(t => {
+    const stageIcons = { complete: '✅', active: '⚡', pending: '○' };
+    const stages = (t.stages || []).map(s =>
+      `<span class="task-stage ${s.status}">${stageIcons[s.status] || '○'} ${s.name}</span>`
+    ).join('');
+
+    return `<div class="task-card status-${t.status}">
+      <div class="task-header">
+        <div>
+          <span class="task-title">${t.title}</span>
+          <span class="task-agent" style="margin-left:8px">${t.agent}</span>
+        </div>
+        <span class="task-status-badge ${t.status}">${t.status}</span>
+      </div>
+      <div class="task-progress-bar">
+        <div class="task-progress-fill ${t.status}" style="width:${t.progress}%"></div>
+      </div>
+      <div class="task-stages">${stages}</div>
+      <div class="task-meta">
+        <span>Started: ${timeAgo(t.started)}</span>
+        <span>Updated: ${timeAgo(t.updated)}</span>
+        <span>${t.progress}% complete</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  tracker.innerHTML = filterBar + (cards || '<div class="task-loading">No tasks found</div>');
+}
+
+window.setTaskFilter = function(f) {
+  taskFilter = f;
+  loadTasks();
+};
+
+async function loadTasks() {
+  try {
+    const resp = await fetch('/api/tasks');
+    const tasks = await resp.json();
+    if (Array.isArray(tasks)) renderTasks(tasks);
+  } catch (err) {
+    document.getElementById('task-tracker').innerHTML =
+      `<div class="task-loading" style="color:var(--danger)">⚠️ Failed to load tasks</div>`;
+  }
+}
+
+loadTasks();
+// Auto-refresh tasks every 15 seconds
+setInterval(loadTasks, 15000);
+</script>
+</body>
+</html>
